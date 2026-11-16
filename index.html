@@ -87,7 +87,16 @@ section.alt { background: var(--alt); }
 .story { display: grid; gap: 24px; padding-block: 40px; border-top: 1px solid var(--rule); }
 .story-text { display: grid; grid-template-columns: 1fr 1.2fr; column-gap: 56px; }
 .story-text > :not(dl) { grid-column: 1; }
-.story dl { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+.story-text > .sowhat { grid-column: 2; grid-row: 1 / span 3; align-self: end; margin: 0; color: var(--ink-2); font-size: 16px; }
+.method { margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--ink-2); max-width: 100ch; }
+.method b { color: var(--ink); }
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.case { border-top: 2px solid var(--navy); padding-top: 16px; }
+.case small { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.case h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.25; margin: 6px 0 10px; color: var(--navy); }
+.case p { margin: 0; color: var(--ink-2); font-size: 16px; }
+.case p b { color: var(--ink); font-weight: 600; }
+#delivered { border-top: 1px solid var(--rule); }
 .story:first-of-type { border-top: 0; padding-top: 8px; }
 .story-no { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .story h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.2; margin: 8px 0 12px; color: var(--navy); }
@@ -96,7 +105,7 @@ section.alt { background: var(--alt); }
 .story dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .story dd { margin: 2px 0 0; color: var(--ink-2); font-size: 15.5px; }
 .story-img img { width: 100%; height: auto; display: block; }
-@media (max-width: 860px) { .story-text { grid-template-columns: 1fr; } .story dl { grid-column: 1; grid-row: auto; margin-top: 8px; } }
+@media (max-width: 860px) { .story-text { grid-template-columns: 1fr; } .story-text > .sowhat { grid-column: 1; grid-row: auto; } .cases { grid-template-columns: 1fr; gap: 32px; } }
 
 /* Credentials */
 .creds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
@@ -153,7 +162,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
 <div class="top"><div class="wrap">
   <a class="mark" href="#">Kostas Avramiotis</a>
   <nav aria-label="Sections">
-    <a href="#practice">In practice</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+    <a href="#delivered">Results</a><a href="#practice">In practice</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
   </nav>
 </div></div>
 
@@ -162,7 +171,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
     <div class="kicker">Head of Finance &amp; Revenue</div>
     <h1>Kostas Avramiotis</h1>
     <p class="statement">Making growth pay for itself.</p>
-    <p class="intro">As Countly's most senior finance executive, I run finance and revenue as one function, reporting to the CEO. Before that, I was Group Business Controller at Hyva, a ~€700M industrial group active in 100+ countries. CMA and MSc Finance, with ~15 years across FP&amp;A, audit, tax and commercial finance.</p>
+    <p class="intro">As Countly's most senior finance executive, I run finance and revenue as one function, reporting to the CEO. Before that, I was Group Business Controller at Hyva, a private-equity-backed ~€700M industrial group active in 100+ countries. CMA and MSc Finance, with ~15 years across FP&amp;A, audit, tax and commercial finance.</p>
     <div class="cta">
       <a class="btn solid" href="https://www.linkedin.com/in/kostasavramiotis" rel="noopener">Connect on LinkedIn</a>
     </div>
@@ -170,13 +179,32 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
   <div class="results">
     <div class="kicker">Selected results</div>
     <div class="figures">
-      <div class="fig"><small>Countly</small><b>+7 pts</b><span>Gross margin, through hosting optimisation, repricing and discount governance</span></div>
+      <div class="fig"><small>Countly</small><b>+7 pts</b><span>Gross margin in 2021, through hosting optimisation, reserved-capacity discounts and repricing</span></div>
       <div class="fig"><small>Countly</small><b>7 → 3 days</b><span>Month-end close, with forecasts within 5% of actuals</span></div>
       <div class="fig"><small>Hyva</small><b>€180M</b><span>Group refinancing, co-led with the Group Treasurer</span></div>
       <div class="fig"><small>PPG</small><b>$250M</b><span>New plant decision: financial model and investment case</span></div>
     </div>
   </div>
 </div></header>
+
+<section id="delivered"><div class="wrap">
+  <div class="head">
+    <div><div class="kicker">Results in detail</div><h2>How the results were delivered</h2></div>
+    <p>Two of the results above, and the work behind them.</p>
+  </div>
+  <div class="cases">
+    <article class="case">
+      <small>Countly · 2021</small>
+      <h3>Gross margin: +7 points</h3>
+      <p>Hosting is a major cost of delivering a SaaS product. During 2021 I optimised hosting costs and moved more usage onto reserved capacity, which earned larger provider discounts. Repricing added to the gain. <b>Result: +7 points of gross margin.</b></p>
+    </article>
+    <article class="case">
+      <small>Countly</small>
+      <h3>Month-end close: 7 days to 3</h3>
+      <p>The month-end close took seven days. I reviewed each step, including bank reconciliations and manual journals, and streamlined the ones that slowed it down. <b>Result: a three-day close.</b></p>
+    </article>
+  </div>
+</div></section>
 
 <section id="practice" class="alt"><div class="wrap">
   <div class="head">
@@ -189,10 +217,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
       <div class="story-no">01 · Growth · Illustrative data</div>
       <h3>Is our growth durable?</h3>
       <p class="takeaway">ARR grew 30% to €25M, and 62% of new ARR came from existing customers expanding.</p>
-      <dl>
-        <div><dt>What it showed</dt><dd>Net revenue retention of 116% and gross retention of 94%, on a customer base that grew by only five logos.</dd></div>
-        <div><dt>So what</dt><dd>Growth is driven by value per customer. That points investment toward customer success and expansion pricing, with NRR tracked as a board KPI.</dd></div>
-      </dl>
+      <p class="sowhat">Net revenue retention of 116% on only five new logos shows that growth comes from value per customer, which points investment toward customer success and expansion pricing.</p>
     </div>
     <a class="story-img" href="img/exhibit_1_growth.png?v=6" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_1_growth_phone.png?v=6"><img src="img/exhibit_1_growth.png?v=6" alt="ARR bridge from €19.2M to €25.0M: new logos, expansion, contraction and churn" loading="lazy"></picture></a>
   </article>
@@ -202,10 +227,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
       <div class="story-no">02 · Profit · Illustrative data</div>
       <h3>Why did profit dip this month?</h3>
       <p class="takeaway">Net profit fell €53K from August to September, despite revenue rising €67K.</p>
-      <dl>
-        <div><dt>What it showed</dt><dd>An autumn sales and marketing campaign added €72K of cost. Without it, profit would have been about €19K above August.</dd></div>
-        <div><dt>So what</dt><dd>The dip was a deliberate investment, not a margin problem. The right response is a campaign return checkpoint before further Q4 spend.</dd></div>
-      </dl>
+      <p class="sowhat">An autumn sales and marketing campaign added €72K of cost, so the dip was a deliberate investment rather than a margin problem, to be checked for return before further Q4 spend.</p>
     </div>
     <a class="story-img" href="img/exhibit_2_profit.png?v=7" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_2_profit_phone.png?v=7"><img src="img/exhibit_2_profit.png?v=7" alt="Net profit bridge from €202K in August to €149K in September, by driver" loading="lazy"></picture></a>
   </article>
@@ -215,14 +237,12 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
       <div class="story-no">03 · Cash · Illustrative data</div>
       <h3>Can we fund the next quarter?</h3>
       <p class="takeaway">Cash stays above €8.6M in every week of the 13-week forecast, more than double the €4M minimum.</p>
-      <dl>
-        <div><dt>What it showed</dt><dd>The low point comes in a payroll week before Christmas. Even in the downside case (late collections, unexpected spend), cash never falls below €7.4M.</dd></div>
-        <div><dt>So what</dt><dd>Planned hiring can proceed and the credit facility can stay undrawn, with weekly tracking against forecast.</dd></div>
-      </dl>
+      <p class="sowhat">The low point is a payroll week before Christmas, and even the downside case stays above €7.4M, so planned hiring can proceed with the credit facility undrawn.</p>
     </div>
     <a class="story-img" href="img/exhibit_3_cash.png?v=6" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_3_cash_phone.png?v=6"><img src="img/exhibit_3_cash.png?v=6" alt="13-week cash forecast: weekly closing cash and total liquidity against the €4M minimum" loading="lazy"></picture></a>
   </article>
 
+  <p class="method"><b>How I measure it.</b> Net revenue retention is (opening ARR + expansion − contraction − churn) ÷ opening ARR, for customers active 12 months earlier. Gross retention is the same, excluding expansion. The ARR bridge ties to closing ARR, and the profit bridge ties to reported net profit. The 13-week cash forecast opens from the actual bank balance and is tested against a downside case of late collections and unexpected spend.</p>
   <p class="note">Source: Power BI model I designed, using illustrative data. Click an exhibit to view it full size.</p>
 </div></section>
 
@@ -238,9 +258,10 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
       <h3>Head of Finance &amp; Revenue</h3>
       <p class="ctx">Global B2B product analytics SaaS</p>
       <ul>
-        <li>Own the P&amp;L and go-to-market after unifying revenue and finance under one function; reporting to the CEO.</li>
+        <li>Separate finance and revenue teams → one function owning the P&amp;L and go-to-market, reporting to the CEO.</li>
+        <li>No budgeting or forecast process → annual budget, rolling forecast and monthly board reporting, with forecasts within 5% of actuals.</li>
+        <li>No formal controls → a control framework covering revenue recognition (UK GAAP), expense approval and contract review.</li>
         <li>Lead pricing, deal desk and commercial terms; built the financial operating model covering ARR, gross margin and unit economics.</li>
-        <li>Built budgeting, rolling forecasts, board reporting and the internal control framework.</li>
       </ul>
       <div class="path">Head of Finance (2020) → Head of Finance &amp; Operations (2022) → Head of Finance &amp; Revenue (2024)</div>
     </div>
@@ -259,8 +280,8 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
     <div class="meta"><span class="co">Hyva Group</span><span class="dates"><time datetime="2017">2017</time> – <time datetime="2019">2019</time></span><span class="loc">Amsterdam, Netherlands</span></div>
     <div>
       <h3>Group Business Controller</h3>
-      <p class="ctx">~€700M revenue · 15 manufacturing entities · 25 subsidiaries · 100+ countries</p>
-      <p>Finance partner to the Group CEO and CFO: group planning and 5-year strategy, IFRS audit across all entities, the €180M refinancing, and market-entry investment cases.</p>
+      <p class="ctx">~€700M revenue · private-equity-backed (Unitas Capital, NWS Holdings) · 15 manufacturing entities · 25 subsidiaries · 100+ countries</p>
+      <p>Finance partner to the Group CEO and CFO: group planning and 5-year strategy, IFRS audit across all entities, the €180M refinancing, and market-entry investment cases. Explained group results to the private-equity shareholders and answered their questions on performance.</p>
     </div>
   </div>
 
