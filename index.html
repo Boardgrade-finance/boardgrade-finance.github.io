@@ -132,6 +132,44 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
 }
 .creds.skills { margin-top: 44px; }
 .role .loc { font-size: 14px; color: var(--muted); }
+
+/* Print / save as PDF */
+@page { size: A4; margin: 14mm; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 10pt; line-height: 1.45; }
+  .top, .hero .cta, .note { display: none; }
+  .wrap { max-width: none; padding-inline: 0; }
+  section { padding-block: 20px; }
+  section.alt { background: none; }
+  .hero .wrap { grid-template-columns: 1.1fr 1fr; gap: 28px; padding-block: 0 20px; }
+  .hero h1 { font-size: 26pt; margin: 6px 0 10px; }
+  .statement { font-size: 14pt; margin-bottom: 10px; }
+  .fig { padding-block: 8px 10px; }
+  .fig b { font-size: 17pt; }
+  .fig span, .case p, .story .sowhat, .role .ctx, .path, .method, .role .loc, .role .dates { font-size: 9pt; }
+  .head { grid-template-columns: 1fr 2fr; gap: 28px; margin-bottom: 14px; break-after: avoid; }
+  .head h2, .contact h2 { font-size: 17pt; }
+  .cases { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .case h3, .story h3 { font-size: 13pt; margin: 4px 0 6px; }
+  .case, .story, .role, .creds > div, .contact, .method { break-inside: avoid; }
+  .story { gap: 10px; padding-block: 14px; }
+  .story-text { grid-template-columns: 1fr 1.2fr; column-gap: 28px; }
+  .story-text > .sowhat { grid-column: 2; grid-row: 1 / span 3; }
+  .takeaway { font-size: 10.5pt; margin-bottom: 0; }
+  .story-img img { width: 78%; margin-inline: auto; }
+  .role { grid-template-columns: 1fr 3fr; gap: 4px 28px; padding-block: 12px; }
+  .role .co { font-size: 13pt; }
+  .role h3 { font-size: 11pt; }
+  .role ul { gap: 3px; }
+  .creds { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .creds.skills { margin-top: 18px; }
+  .creds ul { gap: 5px; }
+  .creds li { font-size: 9.5pt; padding-bottom: 5px; }
+  .contact .wrap { grid-template-columns: 1fr 2fr; gap: 28px; }
+  .contact .btn.solid { background: none; color: var(--accent); padding: 0; font-size: 0; }
+  .contact .btn.solid::after { content: "linkedin.com/in/kostasavramiotis"; font-size: 10pt; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -190,7 +228,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
 <section id="delivered"><div class="wrap">
   <div class="head">
     <div><div class="kicker">Results in detail</div><h2>How the results were delivered</h2></div>
-    <p>Two of the results above, and the work behind them.</p>
+    <p>Four results on margin, capital, speed and cost, and the work behind them.</p>
   </div>
   <div class="cases">
     <article class="case">
@@ -199,9 +237,19 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
       <p>Hosting is a major cost of delivering a SaaS product. During 2021 I optimised hosting costs and moved more usage onto reserved capacity, which earned larger provider discounts. Repricing added to the gain. <b>Result: +7 points of gross margin.</b></p>
     </article>
     <article class="case">
+      <small>Hyva</small>
+      <h3>Refinancing: €180M</h3>
+      <p>Hyva, a private-equity-backed group, was refinancing €180M of loan facilities. Co-leading with the Group Treasurer, I worked on the financial model, the covenants and the talks with lenders. <b>Result: a better rate and more flexible terms.</b></p>
+    </article>
+    <article class="case">
       <small>Countly</small>
       <h3>Month-end close: 7 days to 3</h3>
       <p>The month-end close took seven days. I reviewed each step, including bank reconciliations and manual journals, and streamlined the ones that slowed it down. <b>Result: a three-day close.</b></p>
+    </article>
+    <article class="case">
+      <small>Agodco · 2020</small>
+      <h3>Overhead: down 35%</h3>
+      <p>When COVID hit, the business had to protect its cash. I cut operating costs, and put in a new ERP system and expense management software for all employees, so spending could be tracked and controlled. <b>Result: 35% lower overhead.</b></p>
     </article>
   </div>
 </div></section>
@@ -219,7 +267,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
       <p class="takeaway">ARR grew 30% to €25M, and 62% of new ARR came from existing customers expanding.</p>
       <p class="sowhat">Net revenue retention of 116% on only five new logos shows that growth comes from value per customer, which points investment toward customer success and expansion pricing.</p>
     </div>
-    <a class="story-img" href="img/exhibit_1_growth.png?v=6" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_1_growth_phone.png?v=6"><img src="img/exhibit_1_growth.png?v=6" alt="ARR bridge from €19.2M to €25.0M: new logos, expansion, contraction and churn" loading="lazy"></picture></a>
+    <a class="story-img" href="img/exhibit_1_growth.png?v=6" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_1_growth_phone.png?v=6"><img src="img/exhibit_1_growth.png?v=6" alt="ARR bridge from €19.2M to €25.0M: new logos, expansion, contraction and churn"></picture></a>
   </article>
 
   <article class="story">
@@ -229,7 +277,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
       <p class="takeaway">Net profit fell €53K from August to September, despite revenue rising €67K.</p>
       <p class="sowhat">An autumn sales and marketing campaign added €72K of cost, so the dip was a deliberate investment rather than a margin problem, to be checked for return before further Q4 spend.</p>
     </div>
-    <a class="story-img" href="img/exhibit_2_profit.png?v=7" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_2_profit_phone.png?v=7"><img src="img/exhibit_2_profit.png?v=7" alt="Net profit bridge from €202K in August to €149K in September, by driver" loading="lazy"></picture></a>
+    <a class="story-img" href="img/exhibit_2_profit.png?v=7" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_2_profit_phone.png?v=7"><img src="img/exhibit_2_profit.png?v=7" alt="Net profit bridge from €202K in August to €149K in September, by driver"></picture></a>
   </article>
 
   <article class="story">
@@ -239,7 +287,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
       <p class="takeaway">Cash stays above €8.6M in every week of the 13-week forecast, more than double the €4M minimum.</p>
       <p class="sowhat">The low point is a payroll week before Christmas, and even the downside case stays above €7.4M, so planned hiring can proceed with the credit facility undrawn.</p>
     </div>
-    <a class="story-img" href="img/exhibit_3_cash.png?v=6" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_3_cash_phone.png?v=6"><img src="img/exhibit_3_cash.png?v=6" alt="13-week cash forecast: weekly closing cash and total liquidity against the €4M minimum" loading="lazy"></picture></a>
+    <a class="story-img" href="img/exhibit_3_cash.png?v=6" target="_blank" rel="noopener"><picture><source media="(max-width: 600px)" srcset="img/exhibit_3_cash_phone.png?v=6"><img src="img/exhibit_3_cash.png?v=6" alt="13-week cash forecast: weekly closing cash and total liquidity against the €4M minimum"></picture></a>
   </article>
 
   <p class="method"><b>How I measure it.</b> Net revenue retention is (opening ARR + expansion − contraction − churn) ÷ opening ARR, for customers active 12 months earlier. Gross retention is the same, excluding expansion. The ARR bridge ties to closing ARR, and the profit bridge ties to reported net profit. The 13-week cash forecast opens from the actual bank balance and is tested against a downside case of late collections and unexpected spend.</p>
@@ -262,6 +310,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
         <li>No budgeting or forecast process → annual budget, rolling forecast and monthly board reporting, with forecasts within 5% of actuals.</li>
         <li>No formal controls → a control framework covering revenue recognition (UK GAAP), expense approval and contract review.</li>
         <li>Lead pricing, deal desk and commercial terms; built the financial operating model covering ARR, gross margin and unit economics.</li>
+        <li>Hired and developed senior members of the team.</li>
       </ul>
       <div class="path">Head of Finance (2020) → Head of Finance &amp; Operations (2022) → Head of Finance &amp; Revenue (2024)</div>
     </div>
@@ -272,7 +321,11 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
     <div>
       <h3>Head of Finance</h3>
       <p class="ctx">Oil &amp; gas pipeline solutions</p>
-      <p>Led finance through the COVID shock: cut overhead 35%, built cash-flow scenarios for management, and implemented Business Central with Power BI.</p>
+      <ul>
+        <li>Owned funding, statutory reporting, audit and tax.</li>
+        <li>Led finance through the COVID shock: cut overhead 35% and built cash-flow scenarios for management.</li>
+        <li>Implemented Business Central with Power BI, and expense management software for all employees.</li>
+      </ul>
     </div>
   </div>
 
@@ -281,7 +334,13 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
     <div>
       <h3>Group Business Controller</h3>
       <p class="ctx">~€700M revenue · private-equity-backed (Unitas Capital, NWS Holdings) · 15 manufacturing entities · 25 subsidiaries · 100+ countries</p>
-      <p>Finance partner to the Group CEO and CFO: group planning and 5-year strategy, IFRS audit across all entities, the €180M refinancing, and market-entry investment cases. Explained group results to the private-equity shareholders and answered their questions on performance.</p>
+      <ul>
+        <li>Finance partner to the Group CEO and CFO; ran the group forecast, annual budget and 5-year strategic plan.</li>
+        <li>Explained group results to the private-equity shareholders and answered their questions on performance.</li>
+        <li>Co-led the €180M refinancing with the Group Treasurer.</li>
+        <li>Led the IFRS audit for certain group entities, and cut the month-end close by 2 days by simplifying accounting policy.</li>
+        <li>Built the investment cases for two new-market entries and tracked delivery against them.</li>
+      </ul>
     </div>
   </div>
 
