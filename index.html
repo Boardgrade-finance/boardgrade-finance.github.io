@@ -51,6 +51,10 @@ nav a:hover { color: var(--accent); }
 .cta { margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
 .btn { display: inline-block; padding: 11px 18px; font-size: 14.5px; font-weight: 600; text-decoration: none; border-radius: 3px; }
 .btn.solid { background: var(--navy); color: var(--bg); }
+.badge { display: inline-flex; align-items: center; gap: 12px; margin-left: 12px; text-decoration: none; color: var(--ink); font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.badge img { display: block; width: 76px; height: 76px; }
+.badge small { display: block; font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.badge:hover small { color: var(--navy); }
 
 /* Results panel */
 .results { border-top: 2px solid var(--navy); padding-top: 12px; }
@@ -129,6 +133,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
   .creds.skills { margin-top: 28px; }
   .role { gap: 12px; }
   nav { display: none; }
+  .badge { margin-left: 0; }
 }
 .creds.skills { margin-top: 44px; }
 .role .loc { font-size: 14px; color: var(--muted); }
@@ -138,7 +143,11 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-size: 10pt; line-height: 1.45; }
-  .top, .hero .cta, .note { display: none; }
+  .top, .hero .cta .btn, .note { display: none; }
+  .hero .cta { margin-top: 12px; }
+  .badge { margin-left: 0; font-size: 10pt; }
+  .badge img { width: 60px; height: 60px; }
+  .badge small { font-size: 9pt; }
   .wrap { max-width: none; padding-inline: 0; }
   section { padding-block: 20px; }
   section.alt { background: none; }
@@ -212,6 +221,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-block: 22px; font-size
     <p class="intro">As Countly's most senior finance executive, I run finance and revenue as one function, reporting to the CEO. Before that, I was Group Business Controller at Hyva, a private-equity-backed ~€700M industrial group active in 100+ countries. CMA and MSc Finance, with ~15 years across FP&amp;A, audit, tax and commercial finance.</p>
     <div class="cta">
       <a class="btn solid" href="https://www.linkedin.com/in/kostasavramiotis" rel="noopener">Connect on LinkedIn</a>
+      <a class="badge" href="https://www.credly.com/badges/49a1c771-7af0-45b8-95e9-6f5572f09a70" target="_blank" rel="noopener"><img src="img/cma_badge.png?v=1" width="76" height="76" alt="CMA badge, Certified Management Accountant"><span>CMA certified<small>Verify on Credly</small></span></a>
     </div>
   </div>
   <div class="results">
